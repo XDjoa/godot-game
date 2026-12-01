@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://dj4ak64aqqhc2"]
+
+[ext_resource type="Script" uid="uid://dvk3q63a2x32b" path="res://scripts/player_3d.gd" id="1_y2kdg"]
+[ext_resource type="Texture2D" uid="uid://br74elrlf8ku0" path="res://assets/sprites/player/playerSpritesheet.png" id="2_d2pg4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8iomf"]
+atlas = ExtResource("2_d2pg4")
+region = Rect2(0, 0, 14, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3rakk"]
+atlas = ExtResource("2_d2pg4")
+region = Rect2(14, 0, 14, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kcfhr"]
+atlas = ExtResource("2_d2pg4")
+region = Rect2(28, 0, 14, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x04v5"]
+atlas = ExtResource("2_d2pg4")
+region = Rect2(42, 0, 14, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r7h6l"]
+atlas = ExtResource("2_d2pg4")
+region = Rect2(56, 0, 14, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_suvm5"]
+atlas = ExtResource("2_d2pg4")
+region = Rect2(70, 0, 14, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nv2py"]
+atlas = ExtResource("2_d2pg4")
+region = Rect2(84, 0, 14, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nd6b6"]
+atlas = ExtResource("2_d2pg4")
+region = Rect2(98, 0, 14, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2pg4"]
+atlas = ExtResource("2_d2pg4")
+region = Rect2(0, 19, 14, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b57ko"]
+atlas = ExtResource("2_d2pg4")
+region = Rect2(14, 19, 14, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lojrl"]
+atlas = ExtResource("2_d2pg4")
+region = Rect2(28, 19, 14, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pbkyg"]
+atlas = ExtResource("2_d2pg4")
+region = Rect2(42, 19, 14, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_38rym"]
+atlas = ExtResource("2_d2pg4")
+region = Rect2(56, 19, 14, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vmkhs"]
+atlas = ExtResource("2_d2pg4")
+region = Rect2(70, 19, 14, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ct8y"]
+atlas = ExtResource("2_d2pg4")
+region = Rect2(84, 19, 14, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5dce0"]
+atlas = ExtResource("2_d2pg4")
+region = Rect2(98, 19, 14, 19)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y2kdg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8iomf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3rakk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kcfhr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x04v5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r7h6l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_suvm5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nv2py")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nd6b6")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2pg4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b57ko")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lojrl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbkyg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_38rym")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vmkhs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ct8y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5dce0")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 10.0
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(0.1, 0.2, 0.1)
+
+[node name="Player3d" type="CharacterBody3D" unique_id=1026839645]
+script = ExtResource("1_y2kdg")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=961436631]
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_y2kdg")
+animation = &"walk"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1093175731]
+shape = SubResource("BoxShape3D_g4v7s")

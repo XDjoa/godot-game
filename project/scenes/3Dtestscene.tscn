@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://diyfkxn6pg0xw"]
+
+[ext_resource type="ArrayMesh" uid="uid://bn65lhhp8xgiy" path="res://assets/3d objects/bridge.obj" id="1_7wefq"]
+[ext_resource type="PackedScene" uid="uid://dj4ak64aqqhc2" path="res://scenes/Player3D.tscn" id="2_lje4f"]
+[ext_resource type="Texture2D" uid="uid://d2xv7evhvegwn" path="res://assets/hdris/kloofendal_48d_partly_cloudy_puresky_4k.exr" id="3_bqvpg"]
+[ext_resource type="ArrayMesh" uid="uid://g3e081adl28l" path="res://assets/3d objects/pillar.obj" id="4_3g2m0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lje4f"]
+size = Vector3(1.58, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bqvpg"]
+size = Vector3(2, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yf5fn"]
+size = Vector3(10, 0.99890137, 1)
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_d0u6y"]
+panorama = ExtResource("3_bqvpg")
+
+[sub_resource type="Sky" id="Sky_57qmd"]
+sky_material = SubResource("PanoramaSkyMaterial_d0u6y")
+
+[sub_resource type="Environment" id="Environment_yf5fn"]
+background_mode = 2
+sky = SubResource("Sky_57qmd")
+ambient_light_source = 3
+reflected_light_source = 2
+fog_enabled = true
+fog_light_color = Color(0.9405581, 0.9260059, 0.9257574, 1)
+fog_light_energy = 1.31
+fog_sky_affect = 0.769
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0191
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_g4v7s"]
+
+[node name="3Dtestscene" type="Node3D" unique_id=1635400156]
+
+[node name="Player3d" parent="." unique_id=1026839645 instance=ExtResource("2_lje4f")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 1.2220796, 0.75389344, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=140131325]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2367606, 7.7023416)
+fov = 54.6
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=163075436]
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="StaticBody3D" unique_id=246533097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.8250804, -13.117127)
+mesh = ExtResource("1_7wefq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1747560688]
+mesh = ExtResource("1_7wefq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=578814922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13695914, 0)
+shape = SubResource("BoxShape3D_lje4f")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="StaticBody3D" unique_id=616570633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15553182, 0)
+shape = SubResource("BoxShape3D_bqvpg")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D" unique_id=2041260418]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3615759, 0)
+shape = SubResource("BoxShape3D_yf5fn")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1157950175]
+transform = Transform3D(0.6311439, -0.09540354, 0.76977634, 0.015477497, 0.9937585, 0.11047309, -0.77551126, -0.057810206, 0.62868124, 4.20023, 3.0737987, -0.5105705)
+light_color = Color(0.9432658, 0.75928575, 0.62024987, 1)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1415461314]
+environment = SubResource("Environment_yf5fn")
+camera_attributes = SubResource("CameraAttributesPractical_g4v7s")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=376810762]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, -16.3833)
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="StaticBody3D2" unique_id=346204530]
+transform = Transform3D(0.1779931, 0, -0.45652875, 0, 0.48999998, 0, 0.45652875, 0, 0.1779931, -13.184067, -4.3170033, -29.165756)
+mesh = ExtResource("4_3g2m0")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D2" unique_id=654693573]
+mesh = ExtResource("4_3g2m0")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="StaticBody3D2" unique_id=1267312731]
+transform = Transform3D(0.38022217, 0, 0.5877339, 0, 0.7, 0, -0.5877339, 0, 0.38022217, 17.875267, -4.0704823, -23.593067)
+mesh = ExtResource("4_3g2m0")

@@ -1,7 +1,38 @@
 [gd_scene format=3 uid="uid://ccfh4ctakr7qd"]
 
-[ext_resource type="Script" uid="uid://djjvt0wk5s744" path="res://scripts/tempmovement.gd" id="1_p0vlq"]
 [ext_resource type="Texture2D" uid="uid://br74elrlf8ku0" path="res://assets/sprites/player/playerSpritesheet.png" id="2_v6fml"]
+
+[sub_resource type="GDScript" id="GDScript_p0vlq"]
+script/source = "extends CharacterBody2D
+
+
+const SPEED = 25.0
+const JUMP_VELOCITY = -100.0
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+
+
+func _physics_process(delta: float) -> void:
+	# Add the gravity.
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+
+	# Handle jump.
+	if Input.is_action_just_pressed(\"ui_accept\") and is_on_floor():
+		velocity.y = JUMP_VELOCITY
+
+	# Get the input direction and handle the movement/deceleration.
+	# As good practice, you should replace UI actions with custom gameplay actions.
+	var direction := Input.get_axis(\"ui_left\", \"ui_right\")
+	if direction:
+		sprite.play(\"walk\")
+		sprite.flip_h = direction < 0
+		velocity.x = direction * SPEED
+	else:
+		sprite.play(\"idle\")
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+
+	move_and_slide()
+"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3li8b"]
 atlas = ExtResource("2_v6fml")
@@ -132,7 +163,7 @@ animations = [{
 size = Vector2(12, 15)
 
 [node name="Player" type="CharacterBody2D" unique_id=1629635482]
-script = ExtResource("1_p0vlq")
+script = SubResource("GDScript_p0vlq")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1134298267]
 sprite_frames = SubResource("SpriteFrames_yf5fn")
