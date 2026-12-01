@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dgmrvxnchswp7"]
+
+[ext_resource type="PackedScene" uid="uid://ccfh4ctakr7qd" path="res://scenes/Player.tscn" id="1_7y2xs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+
+[node name="testscene" type="Node2D" unique_id=435757106]
+scale = Vector2(1.0066341, 1)
+
+[node name="Player" parent="." unique_id=1629635482 instance=ExtResource("1_7y2xs")]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1377142591]
+position = Vector2(0, 13)
+scale = Vector2(10.061046, 0.49601716)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1738002809]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="ColorRect" type="ColorRect" parent="StaticBody2D" unique_id=375610452]
+offset_right = 40.0
+offset_bottom = 40.0
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(-0.5, -0.5)
+offset_transform_scale = Vector2(0.5, 0.5)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2030377465]
+zoom = Vector2(4.945, 4.945)
