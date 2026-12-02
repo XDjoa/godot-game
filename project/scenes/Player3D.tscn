@@ -98,6 +98,11 @@ animations = [{
 "name": &"idle",
 "speed": 5.0
 }, {
+"frames": [],
+"loop": 0,
+"name": &"jump",
+"speed": 12.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_d2pg4")
@@ -137,7 +142,8 @@ script = ExtResource("1_y2kdg")
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=961436631]
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_y2kdg")
-animation = &"walk"
+animation = &"jump"
+frame_progress = 1.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1093175731]
 shape = SubResource("BoxShape3D_g4v7s")

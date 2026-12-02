@@ -1,7 +1,7 @@
 extends Camera3D
 
 @export var player: Node3D
-@export var offset := Vector3(0, 3, 2)
+@export var offset := Vector3(0, 3, 4)
 @export var follow_speed := 5.0
 @export var zoomModifier = .5
 var base = offset.z

@@ -12,6 +12,7 @@ func _physics_process(delta: float) -> void:
 
 	# Handle jump.
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+		sprite.play("jump")
 		velocity.y = JUMP_VELOCITY
 
 	# Get the input direction and handle the movement/deceleration.
@@ -24,10 +25,9 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		
 
-	# NEW: animation
-	_update_animation(input_dir)
 
 	move_and_slide()
+	_update_animation(input_dir)
 
 # NEW
 func _update_animation(input_dir: Vector2) -> void:
@@ -37,6 +37,8 @@ func _update_animation(input_dir: Vector2) -> void:
 
 	# Walk if moving in any direction, otherwise idle
 	if input_dir != Vector2.ZERO:
-		sprite.play("walk")
+		if is_on_floor():
+			sprite.play("walk")
 	else:
-		sprite.play("idle")
+		if is_on_floor():
+			sprite.play("idle")
