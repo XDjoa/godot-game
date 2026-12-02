@@ -2,6 +2,7 @@
 
 [ext_resource type="ArrayMesh" uid="uid://bn65lhhp8xgiy" path="res://assets/3d objects/bridge.obj" id="1_7wefq"]
 [ext_resource type="PackedScene" uid="uid://dj4ak64aqqhc2" path="res://scenes/Player3D.tscn" id="2_lje4f"]
+[ext_resource type="Script" uid="uid://y7uge3t415gf" path="res://scenes/playerCamera.gd" id="2_moueo"]
 [ext_resource type="Texture2D" uid="uid://d2xv7evhvegwn" path="res://assets/hdris/kloofendal_48d_partly_cloudy_puresky_4k.exr" id="3_bqvpg"]
 [ext_resource type="ArrayMesh" uid="uid://g3e081adl28l" path="res://assets/3d objects/pillar.obj" id="4_3g2m0"]
 
@@ -39,9 +40,13 @@ volumetric_fog_density = 0.0191
 [node name="Player3d" parent="." unique_id=1026839645 instance=ExtResource("2_lje4f")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 1.2220796, 0.75389344, 0)
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=140131325]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=140131325 node_paths=PackedStringArray("player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2367606, 7.7023416)
 fov = 54.6
+script = ExtResource("2_moueo")
+player = NodePath("../Player3d")
+offset = Vector3(0, 0, 3)
+follow_speed = 3.0
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=163075436]
 
