@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://diyfkxn6pg0xw"]
 
-[ext_resource type="ArrayMesh" uid="uid://bn65lhhp8xgiy" path="res://assets/3d objects/bridge.obj" id="1_7wefq"]
-[ext_resource type="PackedScene" uid="uid://dj4ak64aqqhc2" path="res://scenes/Player3D.tscn" id="2_lje4f"]
-[ext_resource type="Script" uid="uid://y7uge3t415gf" path="res://scenes/playerCamera.gd" id="2_moueo"]
-[ext_resource type="Texture2D" uid="uid://d2xv7evhvegwn" path="res://assets/hdris/kloofendal_48d_partly_cloudy_puresky_4k.exr" id="3_bqvpg"]
-[ext_resource type="ArrayMesh" uid="uid://g3e081adl28l" path="res://assets/3d objects/pillar.obj" id="4_3g2m0"]
+[ext_resource type="PackedScene" uid="uid://dj4ak64aqqhc2" path="res://scenes/Player3D.tscn" id="1_i43dk"]
+[ext_resource type="Script" uid="uid://y7uge3t415gf" path="res://scripts/player_camera.gd" id="2_i43dk"]
+[ext_resource type="ArrayMesh" uid="uid://bn65lhhp8xgiy" path="res://assets/models/bridge.obj" id="3_i43dk"]
+[ext_resource type="Texture2D" uid="uid://d2xv7evhvegwn" path="res://assets/hdris/cloudy_sky.exr" id="4_i43dk"]
+[ext_resource type="ArrayMesh" uid="uid://g3e081adl28l" path="res://assets/models/pillar.obj" id="5_f4rrr"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lje4f"]
 size = Vector3(1.58, 1, 1)
@@ -16,7 +16,7 @@ size = Vector3(2, 1, 1)
 size = Vector3(30, 0.999, 1)
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_d0u6y"]
-panorama = ExtResource("3_bqvpg")
+panorama = ExtResource("4_i43dk")
 
 [sub_resource type="Sky" id="Sky_57qmd"]
 sky_material = SubResource("PanoramaSkyMaterial_d0u6y")
@@ -40,6 +40,7 @@ glow_hdr_luminance_cap = 22.56
 fog_enabled = true
 fog_light_color = Color(0.9405581, 0.9260059, 0.9257574, 1)
 fog_light_energy = 0.98
+fog_density = 0.003
 fog_sky_affect = 0.769
 volumetric_fog_enabled = true
 volumetric_fog_density = 0.0206
@@ -51,14 +52,14 @@ adjustment_saturation = 0.9
 
 [node name="3Dtestscene" type="Node3D" unique_id=1635400156]
 
-[node name="Player3d" parent="." unique_id=1026839645 instance=ExtResource("2_lje4f")]
+[node name="Player3D" parent="." unique_id=1026839645 instance=ExtResource("1_i43dk")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 1.2220796, 0.75389344, 0)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=140131325 node_paths=PackedStringArray("player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2367606, 7.7023416)
 fov = 54.6
-script = ExtResource("2_moueo")
-player = NodePath("../Player3d")
+script = ExtResource("2_i43dk")
+player = NodePath("../Player3D")
 offset = Vector3(0, 0, 3)
 follow_speed = 3.0
 
@@ -66,10 +67,10 @@ follow_speed = 3.0
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="StaticBody3D" unique_id=246533097]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.8250804, -13.117127)
-mesh = ExtResource("1_7wefq")
+mesh = ExtResource("3_i43dk")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1747560688]
-mesh = ExtResource("1_7wefq")
+mesh = ExtResource("3_i43dk")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=578814922]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13695914, 0)
@@ -99,16 +100,16 @@ transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, -16.3833)
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="StaticBody3D2" unique_id=346204530]
 transform = Transform3D(0.043542694, 0, -0.4880616, 0, 0.49, 0, 0.4880616, 0, 0.043542694, -15.52977, -4.3170033, -20.116062)
-mesh = ExtResource("4_3g2m0")
+mesh = ExtResource("5_f4rrr")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="StaticBody3D2/MeshInstance3D3" unique_id=1272363195]
 transform = Transform3D(0.043542694, 0, -0.4880616, 0, 0.49, 0, 0.4880616, 0, 0.043542694, -5.5664253, 2.456976, -24.57673)
-mesh = ExtResource("4_3g2m0")
+mesh = ExtResource("5_f4rrr")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D2" unique_id=654693573]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10.607765)
-mesh = ExtResource("4_3g2m0")
+mesh = ExtResource("5_f4rrr")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="StaticBody3D2" unique_id=1267312731]
 transform = Transform3D(0.38022217, 0, 0.5877339, 0, 0.7, 0, -0.5877339, 0, 0.38022217, 17.875267, -4.0704823, -12.985303)
-mesh = ExtResource("4_3g2m0")
+mesh = ExtResource("5_f4rrr")

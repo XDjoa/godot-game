@@ -2,21 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d2xv7evhvegwn"
-path.bptc="res://.godot/imported/kloofendal_48d_partly_cloudy_puresky_4k.exr-55eecaea11b2de03f2614893a2511c8f.bptc.ctex"
+uid="uid://br74elrlf8ku0"
+path="res://.godot/imported/player_spritesheet.png-3826f12f8c9dc763e76725c1e3b93cee.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/hdris/kloofendal_48d_partly_cloudy_puresky_4k.exr"
-dest_files=["res://.godot/imported/kloofendal_48d_partly_cloudy_puresky_4k.exr-55eecaea11b2de03f2614893a2511c8f.bptc.ctex"]
+source_file="res://assets/sprites/player/player_spritesheet.png"
+dest_files=["res://.godot/imported/player_spritesheet.png-3826f12f8c9dc763e76725c1e3b93cee.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

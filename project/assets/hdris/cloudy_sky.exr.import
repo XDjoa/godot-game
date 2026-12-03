@@ -2,20 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://br74elrlf8ku0"
-path="res://.godot/imported/playerSpritesheet.png-1789e683ec6b9a4155df3681aae46e6f.ctex"
+uid="uid://d2xv7evhvegwn"
+path.bptc="res://.godot/imported/cloudy_sky.exr-492a09384312605ea44561f97f38db22.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
-source_file="res://assets/sprites/player/playerSpritesheet.png"
-dest_files=["res://.godot/imported/playerSpritesheet.png-1789e683ec6b9a4155df3681aae46e6f.ctex"]
+source_file="res://assets/hdris/cloudy_sky.exr"
+dest_files=["res://.godot/imported/cloudy_sky.exr-492a09384312605ea44561f97f38db22.bptc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
