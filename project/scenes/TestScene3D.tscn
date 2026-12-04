@@ -5,6 +5,7 @@
 [ext_resource type="ArrayMesh" uid="uid://bn65lhhp8xgiy" path="res://assets/models/bridge.obj" id="3_i43dk"]
 [ext_resource type="Texture2D" uid="uid://d2xv7evhvegwn" path="res://assets/hdris/cloudy_sky.exr" id="4_i43dk"]
 [ext_resource type="ArrayMesh" uid="uid://g3e081adl28l" path="res://assets/models/pillar.obj" id="5_f4rrr"]
+[ext_resource type="PackedScene" uid="uid://nghajme5u6fw" path="res://assets/models/obejctas.glb" id="6_f4rrr"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lje4f"]
 size = Vector3(1.58, 1, 1)
@@ -49,6 +50,9 @@ adjustment_contrast = 1.07
 adjustment_saturation = 0.9
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_g4v7s"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(0.33551025, 0.33831787, 3.8277893)
 
 [node name="3Dtestscene" type="Node3D" unique_id=1635400156]
 
@@ -106,6 +110,10 @@ mesh = ExtResource("5_f4rrr")
 transform = Transform3D(0.043542694, 0, -0.4880616, 0, 0.49, 0, 0.4880616, 0, 0.043542694, -5.5664253, 2.456976, -24.57673)
 mesh = ExtResource("5_f4rrr")
 
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="StaticBody3D2/MeshInstance3D3" unique_id=1863327152]
+transform = Transform3D(0.043542694, 0, -0.4880616, 0, 0.49, 0, 0.4880616, 0, 0.043542694, 30.983534, 8.802393, -30.026001)
+mesh = ExtResource("5_f4rrr")
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D2" unique_id=654693573]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10.607765)
 mesh = ExtResource("5_f4rrr")
@@ -113,3 +121,33 @@ mesh = ExtResource("5_f4rrr")
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="StaticBody3D2" unique_id=1267312731]
 transform = Transform3D(0.38022217, 0, 0.5877339, 0, 0.7, 0, -0.5877339, 0, 0.38022217, 17.875267, -4.0704823, -12.985303)
 mesh = ExtResource("5_f4rrr")
+
+[node name="StaticBody3D3" type="StaticBody3D" parent="." unique_id=58372096]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.71239, 1.0608721, 0)
+
+[node name="obejctas" parent="StaticBody3D3" unique_id=1388159628 instance=ExtResource("6_f4rrr")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D3" unique_id=1706480631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0013122559, 0.0016174316, 0.034072876)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="StaticBody3D4" type="StaticBody3D" parent="." unique_id=1489039827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.727414, 1.0608721, 0)
+
+[node name="obejctas" parent="StaticBody3D4" unique_id=1456290333 instance=ExtResource("6_f4rrr")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D4" unique_id=793701614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0013122559, 0.0016174316, 0.034072876)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="StaticBody3D5" type="StaticBody3D" parent="." unique_id=1839929120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.796822, 1.0608721, 0)
+
+[node name="obejctas" parent="StaticBody3D5" unique_id=1502231549 instance=ExtResource("6_f4rrr")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D5" unique_id=359854416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0013122559, 0.0016174316, 0.034072876)
+shape = SubResource("BoxShape3D_g4v7s")

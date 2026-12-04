@@ -134,7 +134,7 @@ animations = [{
 }]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
-size = Vector3(0.1, 0.2, 0.1)
+size = Vector3(0.12, 0.2, 0.1)
 
 [node name="Player3d" type="CharacterBody3D" unique_id=1026839645]
 script = ExtResource("1_y2kdg")
@@ -142,8 +142,7 @@ script = ExtResource("1_y2kdg")
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=961436631]
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_y2kdg")
-animation = &"jump"
-frame_progress = 1.0
+animation = &"idle"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1093175731]
 shape = SubResource("BoxShape3D_g4v7s")
