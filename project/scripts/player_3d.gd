@@ -48,6 +48,8 @@ func _physics_process(delta: float) -> void:
 	dash_cooldown_timer = maxf(dash_cooldown_timer - delta, 0.0)
 	coyote_timer = COYOTE_TIME if is_on_floor() else maxf(coyote_timer - delta, 0.0)
 	if Input.is_action_just_pressed("jump"):
+		
+			
 		jump_buffer_timer = JUMP_BUFFER_TIME
 	else:
 		jump_buffer_timer = maxf(jump_buffer_timer - delta, 0.0)
@@ -88,6 +90,10 @@ func _process_movement(delta: float) -> void:
 		velocity.y = JUMP_VELOCITY
 		jump_buffer_timer = 0.0
 		coyote_timer = 0.0
+		#scaling animation for jumping
+		scale_to(Vector3(1,2.3,2),0.1,
+			func(): scale_to(Vector3(2,2,2),0.3));
+		sprite.play("jump")
 
 	# Variable jump height
 	if Input.is_action_just_released("jump") and velocity.y > 0.0:
@@ -159,6 +165,14 @@ func _end_dash() -> void:
 	if velocity.y > 0.0:
 		velocity.y *= DASH_END_UP_MULT
 
+func scale_to(target_scale: Vector3, duration: float = 0.1,onComplete: Callable = Callable()) -> void:
+	var tween := create_tween()
+	tween.tween_property(self, "scale", target_scale, duration)\
+		.set_trans(Tween.TRANS_EXPO)\
+		.set_ease(Tween.EASE_OUT)
+	if onComplete.is_valid():
+		tween.tween_callback(onComplete)
+		
 
 func _update_animation(input_dir: Vector2) -> void:
 	
@@ -170,7 +184,7 @@ func _update_animation(input_dir: Vector2) -> void:
 
 	var anim := ""
 	if not is_on_floor():
-		anim = "jump"
+		anim = "air"
 	elif input_dir.x != 0.0:
 		anim = "walk"
 	else:
@@ -183,3 +197,5 @@ func _update_animation(input_dir: Vector2) -> void:
 
 	if sprite.animation != anim or not sprite.is_playing():
 		sprite.play(anim)
+		
+		

@@ -35,6 +35,14 @@ region = Rect2(84, 0, 14, 19)
 atlas = ExtResource("2_d2pg4")
 region = Rect2(98, 0, 14, 19)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_ymeg3"]
+atlas = ExtResource("2_d2pg4")
+region = Rect2(0, 38, 14, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x2tac"]
+atlas = ExtResource("2_d2pg4")
+region = Rect2(0, 0, 14, 19)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_d2pg4"]
 atlas = ExtResource("2_d2pg4")
 region = Rect2(0, 19, 14, 19)
@@ -98,7 +106,19 @@ animations = [{
 "name": &"idle",
 "speed": 5.0
 }, {
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ymeg3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ymeg3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ymeg3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x2tac")
+}],
 "loop": 0,
 "name": &"jump",
 "speed": 12.0
@@ -142,7 +162,7 @@ script = ExtResource("1_y2kdg")
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=961436631]
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_y2kdg")
-animation = &"idle"
+animation = &"jump"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1093175731]
 shape = SubResource("BoxShape3D_g4v7s")
