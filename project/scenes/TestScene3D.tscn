@@ -54,23 +54,30 @@ adjustment_saturation = 0.9
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(0.33551025, 0.33831787, 3.8277893)
 
+[sub_resource type="Curve3D" id="Curve3D_f4rrr"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 0, 0, -12, 0, 0, 0, 0, 0, 0, 0, 0, -14, 0, -2, 0, 0, 0, 0, 0, 0, -14, 0, -15),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
 [node name="3Dtestscene" type="Node3D" unique_id=1635400156]
 
 [node name="Player3D" parent="." unique_id=1026839645 instance=ExtResource("1_i43dk")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 1.2220796, 0.75389344, 0)
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=140131325 node_paths=PackedStringArray("player")]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=140131325 node_paths=PackedStringArray("target")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2367606, 7.7023416)
 fov = 54.6
 script = ExtResource("2_i43dk")
-player = NodePath("../Player3D")
-offset = Vector3(0, 0, 3)
+target = NodePath("../Player3D")
+distance = 3.0
 follow_speed = 3.0
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=163075436]
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="StaticBody3D" unique_id=246533097]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.8250804, -13.117127)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.166709, -3.8250804, -13.117127)
 mesh = ExtResource("3_i43dk")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1747560688]
@@ -85,6 +92,28 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15553182, 0)
 shape = SubResource("BoxShape3D_bqvpg")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D" unique_id=2041260418]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3615759, 0)
+shape = SubResource("BoxShape3D_yf5fn")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StaticBody3D" unique_id=1049472329]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.822061, 0, -14.213446)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="StaticBody3D/StaticBody3D" unique_id=1861694537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.8250804, -13.117127)
+mesh = ExtResource("3_i43dk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/StaticBody3D" unique_id=2091134758]
+mesh = ExtResource("3_i43dk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D/StaticBody3D" unique_id=6463906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13695914, 0)
+shape = SubResource("BoxShape3D_lje4f")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="StaticBody3D/StaticBody3D" unique_id=7647412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15553182, 0)
+shape = SubResource("BoxShape3D_bqvpg")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D/StaticBody3D" unique_id=1094917146]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3615759, 0)
 shape = SubResource("BoxShape3D_yf5fn")
 
@@ -151,3 +180,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D5" unique_id=359854416]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0013122559, 0.0016174316, 0.034072876)
 shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="Path3D" type="Path3D" parent="." unique_id=1885568957 groups=["player_path"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+curve = SubResource("Curve3D_f4rrr")

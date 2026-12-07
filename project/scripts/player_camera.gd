@@ -1,38 +1,32 @@
 extends Camera3D
 
-@export var player: Node3D
-@export var offset := Vector3(0, 3, 4)
-@export var follow_speed := 15.0
-@export var follow_speed_vertical := 10.0
-@export var zoom_modifier := 0.5
-@export var zoom_speed := 10.0
-@export var max_zoom_out := 1.5
+@export var target: Node3D
+@export var distance := 6.0
+@export var height := 0.0
+@export var follow_speed := 8.0     # position smoothing
+@export var invert = true
 
-@onready var base_distance := offset.z
 
-var velocity := Vector3.ZERO
-var _last_position := Vector3.ZERO
+var focus := Vector3.ZERO           # smoothed point the camera orbits around
 
 
 func _ready() -> void:
-    _last_position = global_position
+	process_physics_priority = 100  # run after the player has moved and rotated
+	if target:
+		focus = target.global_position
+	_lock_to_target(1.0)
 
 
 func _physics_process(delta: float) -> void:
-    if player == null:
-        return
+	var t := 1.0 if follow_speed <= 0.0 else 1.0 - exp(-follow_speed * delta)
+	_lock_to_target(t)
 
-    # Zoom out when moving fast
-    var zoom := minf(absf(velocity.x) * zoom_modifier, max_zoom_out)
-    offset.z = lerpf(offset.z, base_distance + zoom, 1.0 - exp(-zoom_speed * delta))
 
-    # Follow each axis at own speed
-    var target := player.global_position + offset
-    var pos := global_position
-    pos.x = lerpf(pos.x, target.x, 1.0 - exp(-follow_speed * delta))
-    pos.y = lerpf(pos.y, target.y, 1.0 - exp(-follow_speed_vertical * delta))
-    pos.z = lerpf(pos.z, target.z, 1.0 - exp(-follow_speed * delta))
-    global_position = pos
-
-    velocity = (global_position - _last_position) / delta
-    _last_position = global_position
+func _lock_to_target(follow_t: float) -> void:
+	if target == null:
+		return
+	focus = focus.lerp(target.global_position, follow_t)    # smoothed
+	var yaw := target.global_rotation.y + (PI if invert else 0.0)
+	var facing := Basis(Vector3.UP, yaw)
+	global_position = focus + facing * Vector3(0.0, height, distance)
+	global_rotation = Vector3(0.0, yaw, 0.0)
